@@ -114,10 +114,9 @@ export default function BoxFretboard({ box, rootNote, display }: Props) {
             opacity={0.85}
           />
         ))}
-        {/* フレット番号 */}
-        {Array.from({ length: visible }, (_, i) => startFret + i + 1)
-          .filter((f) => [3, 5, 7, 9, 12, 15, 17].includes(f))
-          .map((f) => (
+        {/* フレット番号（表示範囲のすべて） */}
+        {Array.from({ length: visible }, (_, i) => startFret + i + 1).map(
+          (f) => (
             <text
               key={f}
               x={padX + fretWidth * (f - startFret - 0.5)}
@@ -129,7 +128,8 @@ export default function BoxFretboard({ box, rootNote, display }: Props) {
             >
               {f}
             </text>
-          ))}
+          ),
+        )}
         {/* スケール音 */}
         {box.notes.map((n, i) => {
           const cx =
